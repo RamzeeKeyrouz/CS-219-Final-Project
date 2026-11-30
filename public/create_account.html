@@ -3,6 +3,12 @@
 <html>
 
 <head>
+    <meta charset="UTF-8">
+    <title>Create Account</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body> 
     <form action="create_account.html" method="post">
 
     <div>
@@ -26,16 +32,16 @@
         <input type = "password" placeholder = "At least 6 characters" id="createAccountPassword">
     </div>
 
-    <button type="submit" onclick="location.href = 'dashboard.html'">Create Account</button>
+    <button type="submit">Create Account</button>
 
     <p id="errorMessage"></p>
 
     </form>
+</body>
 
-    <body>
-        Already have an account? <a href="sign_in.html">Sign In</a>
-    </body>
-</head>
+<body>
+    Already have an account? <a href="sign_in.html">Sign In</a>
+</body>
 
 <script>
     
@@ -86,12 +92,6 @@ form.addEventListener("submit", async function(event) {
 
         console.error(error);
     }
-        
-        // If all of the validations pass, then it will go to the dashboard page
-        if (emailPattern.test(email.value.trim()) && password.value.trim().length >= 6){
-            event.preventDefault();
-            location.href = 'dashboard.html';
-        }
 
 });
 
