@@ -18,6 +18,11 @@ app.use(express.urlencoded({ extended: true }));
 // Serve your HTML files from the public folder
 app.use(express.static(path.join(__dirname, "public")));
 
+//automatically send to create_account.html when clicking root link
+app.get("/", (req, res) => {
+    res.sendFile(path.join(__dirname, "public", "create_account.html"));
+});
+
 // Create account route
 app.post("/api/register", async (req, res) => {
     try {
@@ -134,12 +139,12 @@ app.post("/api/login", async (req, res) => {
 // Connect to MongoDB and start server
 mongoose.connect(process.env.MONGO_URI)
     .then(() => {
-        console.log("Connected to MongoDB!");
+        console.log("Finally Connected to MongoDB:)");
 
         const PORT = process.env.PORT || 3000;
 
-        app.listen(PORT, () => {
-            console.log(`Server running at http://localhost:${PORT}`);
+        app.listen(PORT, "0.0.0.0",() => {
+            console.log(`Server running at port ${PORT}`);
         });
     })
     .catch(error => {
