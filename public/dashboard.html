@@ -1,34 +1,177 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <link rel = stylesheet href = "list.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | SimpleSchedule</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-    <aside>
-        <ul>
-            <li><a href = "dashboard.html">DashBoard</a></li>
-            <li><a href = "appointments.html">Appointments</a></li>
-            <li><a href = "availbility.html">Availbility</a></li>
-            <li><a href = "settings.html">Settings</a></li>
-        </ul>
-        <button type = "button" onclick = "location.href = 'index.html';">Sign out</button>
-    </aside>
-    <body> 
-        <h1>Welcome, name</h1>
-        <h4>Here is your schedule for today.</h4>
-        <button type = "button" onclick = "location.href = 'appointments.html';">+ New appointment</button>
-        <p>Today num appointments</p>
-        <p>This week num appointments</p>
-        <p>Hours booked num this week</p>
+<body>
 
-        <p>Today's appointments</p>
-        <p>Date</p>
-        <a href = "appointments.html">View all</a>
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="logo">S</span>
+      <span>SimpleSchedule</span>
+    </div>
 
-        <ul>
-            <li>Appointment 1</li>
-            <li>Appointment 2</li>
-            <li>Appointment 3</li>
-        </ul>
+    <!-- NEW in Step 5: the menu items are now <button>s.
+         data-page tells our JavaScript which page to show. -->
+    <nav>
+      <button class="nav-link" data-page="dashboard">🏠 Dashboard</button>
+      <button class="nav-link" data-page="appointments">📅 Appointments</button>
+      <button class="nav-link" data-page="availability">🕒 Availability</button>
+      <button class="nav-link" data-page="settings">⚙️ Settings</button>
+    </nav>
 
-    </body>
+    <div class="sidebar-footer">
+      <div class="avatar">AS</div>
+      <div>
+        <p class="account-name">Alex Smith</p>
+        <p class="account-email">alex@example.com</p>
+      </div>
+      <button class="signout-button">Sign out</button>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="main">
+
+    <!-- NEW in Step 5: on phones the sidebar is hidden, so we show this bar instead -->
+    <div class="mobile-bar">
+      <div class="brand">
+        <span class="logo">S</span>
+        <span>SimpleSchedule</span>
+      </div>
+      <button class="signout-button">Sign out</button>
+      <select id="mobile-menu" aria-label="Current page">
+        <option value="dashboard">Dashboard</option>
+        <option value="appointments">Appointments</option>
+        <option value="availability">Availability</option>
+        <option value="settings">Settings</option>
+      </select>
+    </div>
+
+    <!-- The title changes when you click a menu item -->
+    <header class="topbar">
+      <div>
+        <h1 id="page-title">Dashboard</h1>
+        <p id="page-subtitle">Here is your schedule for today.</p>
+      </div>
+      <button class="primary-btn">+ New appointment</button>
+    </header>
+
+    <!-- ========== PAGE 1: Dashboard ========== -->
+    <section class="page" id="dashboard-page">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <p class="stat-label">Today</p>
+          <p class="stat-number">3</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-label">This week</p>
+          <p class="stat-number">8</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-label">Hours booked this week</p>
+          <p class="stat-number">4</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-heading">
+          <h2>Today's appointments</h2>
+        </div>
+        <div class="appointment-row">
+          <div class="avatar">JM</div>
+          <div class="appointment-info">
+            <p class="appointment-name">Jordan Miller</p>
+            <p class="appointment-meta">Project discussion · 30 min</p>
+          </div>
+          <span class="time-tag">10:00 AM</span>
+        </div>
+        <div class="appointment-row">
+          <div class="avatar">AK</div>
+          <div class="appointment-info">
+            <p class="appointment-name">Avery Kim</p>
+            <p class="appointment-meta">Quick meeting · 30 min</p>
+          </div>
+          <span class="time-tag">11:30 AM</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PAGE 2: Appointments ========== -->
+    <section class="page" id="appointments-page">
+      <div class="panel">
+        <h2>All appointments</h2>
+        <p class="muted">In Step 7 we will build this list with JavaScript.</p>
+      </div>
+    </section>
+
+    <!-- ========== PAGE 3: Availability ========== -->
+    <section class="page" id="availability-page">
+      <div class="panel">
+        <h2>Weekly hours</h2>
+        <p class="muted">Choose the times when people can book an appointment.</p>
+
+        <div class="day-row">
+          <label><input type="checkbox" checked> Monday</label>
+          <input type="time" value="09:00"> to <input type="time" value="17:00">
+        </div>
+        <div class="day-row">
+          <label><input type="checkbox" checked> Tuesday</label>
+          <input type="time" value="09:00"> to <input type="time" value="17:00">
+        </div>
+        <div class="day-row">
+          <label><input type="checkbox" checked> Wednesday</label>
+          <input type="time" value="09:00"> to <input type="time" value="17:00">
+        </div>
+        <div class="day-row">
+          <label><input type="checkbox" checked> Thursday</label>
+          <input type="time" value="09:00"> to <input type="time" value="17:00">
+        </div>
+        <div class="day-row">
+          <label><input type="checkbox" checked> Friday</label>
+          <input type="time" value="09:00"> to <input type="time" value="17:00">
+        </div>
+
+        <div class="info-box">
+          <strong>Keep it simple.</strong> For this project, each day needs only one available time range.
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PAGE 4: Settings ========== -->
+    <section class="page" id="settings-page">
+      <form class="panel simple-form">
+        <h2>Profile</h2>
+        <p class="muted">This information appears on your public booking page.</p>
+
+        <label for="settings-name">Full name</label>
+        <input type="text" id="settings-name" value="Alex Smith">
+
+        <label for="settings-email">Email address</label>
+        <input type="email" id="settings-email" value="alex@example.com">
+
+        <label for="settings-timezone">Time zone</label>
+        <select id="settings-timezone">
+          <option>Eastern Time (ET)</option>
+          <option>Central Time (CT)</option>
+          <option>Mountain Time (MT)</option>
+          <option>Pacific Time (PT)</option>
+        </select>
+
+        <label for="settings-link">Meeting link</label>
+        <input type="url" id="settings-link" value="https://meet.example.com/alex">
+
+        <button type="button" class="primary-btn">Save settings</button>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- NEW in Step 5 -->
+  <script src="dashboard.js"></script>
+</body>
 </html>
