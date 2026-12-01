@@ -1,82 +1,140 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <form action = "index.html" method = "post">
-    <div>
-        Email Address
-    </div>
-    <div>
-    <input type = "text" placeholder = "bob@example.com" id="signInUsername">
-    </div>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In | SimpleSchedule</title>
+    <link rel="stylesheet" href="index.css">
+</head>
 
-    <div>
-        Password <a href="reset_password.html">Forgot password?</a>
-    </div>
-    <div>
-    <input type = "password" placeholder = "At least 6 characters" id="signInPassword">
-    </div>
-<div>
-    <p id="errorMessage"></p>
-</div>
-    <button type = "submit">Sign In</button>
+<body>
 
-    </form>
+    <main class="container">
 
-    </head>
+        <!-- Website logo -->
+        <div class="logo">
+            <div class="logo-box">S</div>
+            <div class="logo-text">SimpleSchedule</div>
+        </div>
 
-    <body>
-    Dont have an account?<a href="create_account.html">Create Account</a>
-    </body>
+        <!-- Sign in card -->
+        <section class="card">
+
+            <div class="welcome">WELCOME BACK</div>
+
+            <h1>Sign In</h1>
+
+            <p class="subtitle">
+                Sign in to your account to manage your schedule.
+            </p>
+
+            <form id="signInForm">
+
+                <!-- Email -->
+                <div class="form-group">
+                    <label for="signInUsername">Email Address</label>
+                    <input
+                        type="email"
+                        id="signInUsername"
+                        name="email"
+                        placeholder="bob@example.com"
+                        required
+                    >
+                </div>
+
+                <!-- Password -->
+                <div class="form-group">
+
+                    <div class="password-label">
+                        <label for="signInPassword">Password</label>
+                        <a href="reset_password.html">Forgot password?</a>
+                    </div>
+
+                    <input
+                        type="password"
+                        id="signInPassword"
+                        name="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+                </div>
+
+                <!-- Error message -->
+                <p id="errorMessage" class="error-message"></p>
+
+                <!-- Sign in button -->
+                <button type="submit" class="signin-btn">
+                    Sign In
+                </button>
+
+            </form>
+
+            <!-- Create account -->
+            <p class="signup-text">
+                Don't have an account?
+                <a href="create_account.html">Create Account</a>
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- Login functionality -->
     <script>
-        const form = document.querySelector("form");
+        const form = document.querySelector("#signInForm");
 
-form.addEventListener("submit", async function(event) {
+        form.addEventListener("submit", async function(event) {
 
-    event.preventDefault();
+            event.preventDefault();
 
-    const email = document.getElementById("signInUsername").value;
-    const password = document.getElementById("signInPassword").value;
+            const email = document.getElementById("signInUsername").value.trim();
+            const password = document.getElementById("signInPassword").value;
+            const errorMessage = document.getElementById("errorMessage");
 
-    //check and make sure all boxes are filled in
-    if (email.trim() === "" || password.trim() === "") {
-    document.getElementById("errorMessage").textContent = "Please fill in all boxes.";
-    return;
-}
+            errorMessage.textContent = "";
 
-    try {
+            // Check for empty fields
+            if (email === "" || password.trim() === "") {
+                errorMessage.textContent = "Please fill in all boxes.";
+                return;
+            }
 
-        const response = await fetch("/api/login", {
-            method: "POST",
+            try {
 
-            headers: {
-                "Content-Type": "application/json"
-            },
+                const response = await fetch("/api/login", {
+                    method: "POST",
 
-            body: JSON.stringify({
-                email: email,
-                password: password
-            })
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        email: email,
+                        password: password
+                    })
+                });
+
+                const result = await response.json();
+
+                // Login failed
+                if (!response.ok) {
+                    errorMessage.textContent =
+                        result.message || "Login failed. Please try again.";
+                    return;
+                }
+
+                // Successful login
+                window.location.href = result.redirect;
+
+            } catch (error) {
+
+                errorMessage.textContent =
+                    "Unable to connect to server. Please try again.";
+            }
+
         });
-
-        const result = await response.json();
-
-        if (!response.ok) {
-            document.getElementById("errorMessage").textContent =
-                result.message;
-            return;
-        }
-
-        window.location.href = result.redirect;
-
-    } catch (error) {
-
-        document.getElementById("errorMessage").textContent =
-            "Unable to connect to server.";
-
-    }
-
-});
     </script>
 
-
+</body>
 </html>
