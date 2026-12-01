@@ -118,3 +118,82 @@ input:focus {
     align-items: center;
     margin-bottom: 10px;
 }
+
+.password-top label {
+    margin-bottom: 0;
+}
+
+.forgot-link {
+    font-size: 14px;
+    color: #2f6fed;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.forgot-link:hover {
+    text-decoration: underline;
+}
+
+.signin-btn {
+    width: 100%;
+    background-color: #2f6fed;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 15px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 4px;
+    margin-bottom: 24px;
+}
+
+.signin-btn:hover {
+    background-color: #245ed0;
+}
+
+.signup-text {
+    font-size: 15px;
+    color: #6b7280;
+}
+
+.signup-text a {
+    color: #2f6fed;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.signup-text a:hover {
+    text-decoration: underline;
+}
+
+.demo-text {
+    margin-top: 18px;
+    font-size: 14px;
+    color: #9ca3af;
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 20px;
+    }
+
+    .card {
+        padding: 30px 22px 24px;
+    }
+
+    .logo-text {
+        font-size: 22px;
+    }
+
+    .card h1 {
+        font-size: 22px;
+    }
+
+    .subtitle,
+    .signup-text,
+    .demo-text,
+    input {
+        font-size: 14px;
+    }
+}
