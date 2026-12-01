@@ -1,0 +1,273 @@
+/* Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Page background */
+body {
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg, #f4f7fc, #e8eef9);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #1f2937;
+    padding: 30px 20px;
+}
+
+/* Main container */
+.container {
+    width: 100%;
+    max-width: 460px;
+    text-align: center;
+}
+
+/* Logo */
+.logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.logo-box {
+    width: 45px;
+    height: 45px;
+    background-color: #3478f6;
+    color: white;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 23px;
+    font-weight: bold;
+    box-shadow: 0 5px 12px rgba(52, 120, 246, 0.2);
+}
+
+.logo-text {
+    font-size: 26px;
+    font-weight: 700;
+    color: #111827;
+}
+
+/* Sign in card */
+.card {
+    background-color: #ffffff;
+    width: 100%;
+    padding: 40px;
+    border: 1px solid #e5eaf2;
+    border-radius: 20px;
+    box-shadow: 0 15px 45px rgba(30, 55, 90, 0.10);
+}
+
+/* Welcome label */
+.welcome {
+    color: #3478f6;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+/* Heading */
+.card h1 {
+    font-size: 30px;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 12px;
+}
+
+/* Description */
+.subtitle {
+    color: #6b7280;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+/* Form */
+form {
+    width: 100%;
+    text-align: left;
+}
+
+/* Form groups */
+.form-group {
+    margin-bottom: 22px;
+}
+
+/* Labels */
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 8px;
+}
+
+/* Password label and forgot password link */
+.password-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    gap: 10px;
+}
+
+.password-label label {
+    margin-bottom: 0;
+}
+
+.password-label a {
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Inputs */
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+    padding: 14px 15px;
+    background-color: #f9fafc;
+    border: 1px solid #d5dce8;
+    border-radius: 10px;
+    font-size: 15px;
+    color: #1f2937;
+    outline: none;
+    transition: border-color 0.2s,
+                box-shadow 0.2s,
+                background 0.2s;
+}
+
+/* Input placeholders */
+input::placeholder {
+    color: #9ca3af;
+}
+
+/* Hover */
+input:hover {
+    border-color: #a5b4c9;
+}
+
+/* Focus */
+input:focus {
+    border-color: #3478f6;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(52, 120, 246, 0.12);
+}
+
+/* Sign in button */
+.signin-btn,
+button[type="submit"] {
+    width: 100%;
+    padding: 15px;
+    background-color: #3478f6;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 5px;
+    transition: background 0.2s,
+                transform 0.2s,
+                box-shadow 0.2s;
+}
+
+/* Button hover */
+.signin-btn:hover,
+button[type="submit"]:hover {
+    background-color: #2563eb;
+    box-shadow: 0 6px 16px rgba(52, 120, 246, 0.25);
+    transform: translateY(-1px);
+}
+
+/* Button click */
+.signin-btn:active,
+button[type="submit"]:active {
+    transform: translateY(0);
+}
+
+/* Disabled button */
+button:disabled {
+    background-color: #9ca3af;
+    cursor: not-allowed;
+}
+
+/* Error message */
+.error-message {
+    color: #dc2626;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: -10px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+/* Create account text */
+.signup-text {
+    font-size: 14px;
+    color: #6b7280;
+    margin-top: 25px;
+    line-height: 1.6;
+}
+
+/* Links */
+a {
+    color: #3478f6;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+a:hover {
+    color: #1d4ed8;
+    text-decoration: underline;
+}
+
+/* Responsive design */
+@media (max-width: 500px) {
+
+    body {
+        padding: 20px 15px;
+    }
+
+    .container {
+        width: 100%;
+    }
+
+    .card {
+        padding: 30px 25px;
+        border-radius: 16px;
+    }
+
+    .logo-text {
+        font-size: 22px;
+    }
+
+    .card h1 {
+        font-size: 26px;
+    }
+
+    .subtitle {
+        font-size: 14px;
+    }
+
+    input[type="email"],
+    input[type="password"] {
+        font-size: 14px;
+        padding: 13px;
+    }
+
+    button {
+        font-size: 15px;
+    }
+
+    .signup-text {
+        font-size: 13px;
+    }
+}
