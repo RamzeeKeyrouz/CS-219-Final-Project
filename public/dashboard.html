@@ -24,13 +24,15 @@
       <button class="nav-link" data-page="settings">⚙️ Settings</button>
     </nav>
 
+    
+
     <div class="sidebar-footer">
       <div class="avatar">AS</div>
       <div>
         <p class="account-name">Alex Smith</p>
         <p class="account-email">alex@example.com</p>
       </div>
-      <button class="signout-button">Sign out</button>
+      <button class="signout-button" onclick = "location.href = 'index.html'">Sign out</button>
     </div>
   </aside>
 
@@ -173,5 +175,12 @@
 
   <!-- NEW in Step 5 -->
   <script src="dashboard.js"></script>
+  <script>
+        const navButtons = document.querySelectorAll(".nav-link");
+        const pages = document.querySelectorAll(".page");
+        const mobileMenu = document.getElementById("mobile-menu");
+        const pageTitle = document.getElementById("page-title");
+        
+    </script>
 </body>
 </html>
