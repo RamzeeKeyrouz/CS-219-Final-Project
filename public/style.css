@@ -515,3 +515,142 @@ a:hover {
     align-items: flex-start;
   }
 }
+
+/* Appointment filters */
+
+.appointment-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0;
+}
+
+.filter-btn {
+    padding: 9px 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: white;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: var(--blue-light);
+    border-color: var(--blue);
+    color: var(--blue);
+}
+
+
+/* Cancel appointment button */
+
+.cancel-btn {
+    border: 1px solid #fecaca;
+    background: #fef2f2;
+    color: #dc2626;
+    padding: 8px 13px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.cancel-btn:hover {
+    background: #fee2e2;
+}
+
+.cancel-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* Secondary button */
+
+.secondary-btn {
+    padding: 11px 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: white;
+    color: var(--text);
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.secondary-btn:hover {
+    background: var(--page-bg);
+}
+
+
+/* Appointment status */
+
+.status-tag {
+    background: #fef2f2;
+    color: #dc2626;
+    border-radius: 7px;
+    padding: 7px 11px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+
+/* Empty appointment message */
+
+.empty-state {
+    color: var(--muted);
+    padding: 25px 0;
+    text-align: center;
+}
+
+
+/* Appointment form */
+
+#appointment-form-panel {
+    margin-bottom: 20px;
+}
+
+#appointment-form {
+    max-width: 100%;
+}
+
+#appointment-form label {
+    margin-top: 15px;
+}
+
+#appointment-form input {
+    margin-bottom: 5px;
+}
+
+#appointment-message {
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+
+/* Responsive appointment rows */
+
+@media (max-width: 600px) {
+
+    .appointment-row {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .appointment-info {
+        min-width: 150px;
+    }
+
+    .cancel-btn {
+        margin-left: auto;
+    }
+
+    .appointment-filters {
+        gap: 6px;
+    }
+
+    .filter-btn {
+        flex: 1;
+        padding: 9px 8px;
+    }
+
+}

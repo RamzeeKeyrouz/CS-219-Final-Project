@@ -33,14 +33,14 @@
         <p class="account-name">Alex Smith</p>
         <p class="account-email">alex@example.com</p>
       </div>
-      <button class="signout-button" onclick = "location.href = 'index.html'">Sign out</button>
+      <button class="signout-button">Sign out</button>
     </div>
   </aside>
 
-  <!-- ================= MAIN CONTENT ================= -->
+  <!-- main content -->
   <main class="main">
 
-    <!-- NEW in Step 5: on phones the sidebar is hidden, so we show this bar instead -->
+  
     <div class="mobile-bar">
       <div class="brand">
         <span class="logo">S</span>
@@ -62,89 +62,151 @@
         <h1 id="page-title">Dashboard</h1>
         <p id="page-subtitle">Here is your schedule for today.</p>
       </div>
-      <button class="primary-btn">+ New appointment</button>
+      <button class="primary-btn" id="new-appointment-button">
+        + New appointment
+      </button>
     </header>
 
-    <!-- ========== PAGE 1: Dashboard ========== -->
-    <section class="page" id="dashboard-page">
-      <div class="stats-grid">
-        <div class="stat-card">
-          <p class="stat-label">Today</p>
-          <p class="stat-number">3</p>
-        </div>
-        <div class="stat-card">
-          <p class="stat-label">This week</p>
-          <p class="stat-number">8</p>
-        </div>
-        <div class="stat-card">
-          <p class="stat-label">Hours booked this week</p>
-          <p class="stat-number">4</p>
-        </div>
-      </div>
+    
+<!-- ========== PAGE 1: DASHBOARD ========== -->
+<section class="page" id="dashboard-page">
 
-      <div class="panel">
-        <div class="panel-heading">
-          <h2>Today's appointments</h2>
-        </div>
-        <div class="appointment-row">
-          <div class="avatar">JM</div>
-          <div class="appointment-info">
-            <p class="appointment-name">Jordan Miller</p>
-            <p class="appointment-meta">Project discussion · 30 min</p>
-          </div>
-          <span class="time-tag">10:00 AM</span>
-        </div>
-        <div class="appointment-row">
-          <div class="avatar">AK</div>
-          <div class="appointment-info">
-            <p class="appointment-name">Avery Kim</p>
-            <p class="appointment-meta">Quick meeting · 30 min</p>
-          </div>
-          <span class="time-tag">11:30 AM</span>
-        </div>
-      </div>
-    </section>
+  <div class="stats-grid">
 
-    <!-- ========== PAGE 2: Appointments ========== -->
-    <section class="page" id="appointments-page">
-      <div class="panel">
-        <h2>All appointments</h2>
-        <p class="muted">In Step 7 we will build this list with JavaScript.</p>
-      </div>
-    </section>
+    <div class="stat-card">
+      <p class="stat-label">Today</p>
+      <p class="stat-number" id="stat-today">0</p>
+    </div>
 
-    <!-- ========== PAGE 3: Availability ========== -->
-    <section class="page" id="availability-page">
-      <div class="panel">
-        <h2>Weekly hours</h2>
-        <p class="muted">Choose the times when people can book an appointment.</p>
+    <div class="stat-card">
+      <p class="stat-label">This week</p>
+      <p class="stat-number" id="stat-week">0</p>
+    </div>
 
-        <div class="day-row">
-          <label><input type="checkbox" checked> Monday</label>
-          <input type="time" value="09:00"> to <input type="time" value="17:00">
-        </div>
-        <div class="day-row">
-          <label><input type="checkbox" checked> Tuesday</label>
-          <input type="time" value="09:00"> to <input type="time" value="17:00">
-        </div>
-        <div class="day-row">
-          <label><input type="checkbox" checked> Wednesday</label>
-          <input type="time" value="09:00"> to <input type="time" value="17:00">
-        </div>
-        <div class="day-row">
-          <label><input type="checkbox" checked> Thursday</label>
-          <input type="time" value="09:00"> to <input type="time" value="17:00">
-        </div>
-        <div class="day-row">
-          <label><input type="checkbox" checked> Friday</label>
-          <input type="time" value="09:00"> to <input type="time" value="17:00">
-        </div>
+    <div class="stat-card">
+      <p class="stat-label">Hours booked this week</p>
+      <p class="stat-number" id="stat-hours">0</p>
+    </div>
 
-        <div class="info-box">
-          <strong>Keep it simple.</strong> For this project, each day needs only one available time range.
-        </div>
-      </div>
-    </section>
+  </div>
+
+  <div class="panel">
+
+    <div class="panel-heading">
+      <h2>Today's appointments</h2>
+      <button class="primary-btn" id="refresh-dashboard">
+        Refresh
+      </button>
+    </div>
+
+    <div id="today-appointments">
+      <p class="muted">Loading appointments...</p>
+    </div>
+
+  </div>
+
+</section>
+
+
+    
+<!-- ========== PAGE 2: APPOINTMENTS ========== -->
+<section class="page" id="appointments-page">
+
+  <!-- New appointment form -->
+  <div class="panel hidden" id="appointment-form-panel">
+
+    <h2>New appointment</h2>
+    <p class="muted">Enter the guest's appointment information.</p>
+
+    <form id="appointment-form" class="simple-form">
+
+      <label for="guest-name">Guest name</label>
+      <input
+        type="text"
+        id="guest-name"
+        maxlength="100"
+        required
+      >
+
+      <label for="guest-email">Guest email</label>
+      <input
+        type="email"
+        id="guest-email"
+        maxlength="254"
+        required
+      >
+
+      <label for="appointment-title">Appointment title</label>
+      <input
+        type="text"
+        id="appointment-title"
+        maxlength="150"
+        placeholder="Example: Project discussion"
+      >
+
+      <label for="appointment-start">Start date and time</label>
+      <input
+        type="datetime-local"
+        id="appointment-start"
+        required
+      >
+
+      <label for="appointment-end">End date and time</label>
+      <input
+        type="datetime-local"
+        id="appointment-end"
+        required
+      >
+
+      <p id="appointment-message" role="status"></p>
+
+      <button type="submit" class="primary-btn">
+        Create appointment
+      </button>
+
+      <button
+        type="button"
+        class="secondary-btn"
+        id="close-appointment-form"
+      >
+        Close
+      </button>
+
+    </form>
+
+  </div>
+
+  <!-- Appointment filters -->
+  <div class="panel">
+
+    <div class="panel-heading">
+      <h2>Manage appointments</h2>
+    </div>
+
+    <div class="appointment-filters">
+
+      <button class="filter-btn active" data-status="upcoming">
+        Upcoming
+      </button>
+
+      <button class="filter-btn" data-status="all">
+        All
+      </button>
+
+      <button class="filter-btn" data-status="cancelled">
+        Cancelled
+      </button>
+
+    </div>
+
+    <div id="appointments-list">
+      <p class="muted">Loading appointments...</p>
+    </div>
+
+  </div>
+
+</section>
+
 
     <!-- ========== PAGE 4: Settings ========== -->
     <section class="page" id="settings-page">
