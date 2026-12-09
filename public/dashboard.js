@@ -64,6 +64,7 @@ const pageInfo = {
   dashboard: { title: "Dashboard", subtitle: "Here is your schedule for today." },
   appointments: { title: "Appointments", subtitle: "View and manage your scheduled meetings." },
   availability: { title: "Availability", subtitle: "Set the days and times when people can book you." },
+  someygujg: { title: "someygujg", subtitle: "Set the days and times when people can book you." },
   settings: { title: "Settings", subtitle: "Update your basic account information." }
 };
 
