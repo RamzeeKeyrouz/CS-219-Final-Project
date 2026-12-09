@@ -1,6 +1,55 @@
-// =========================================================
-// STEP 5 — Make the sidebar menu switch between pages
-// =========================================================
+
+// Authentication check function
+async function checkAuthentication() {
+    try {
+        const response = await fetch("/api/me");
+
+        if (!response.ok) {
+            window.location.href = "index.html";
+            return false;
+        }
+
+        const result = await response.json();
+
+        // Display the actual logged-in user's information
+        const nameElement = document.querySelector(".account-name");
+        const emailElement = document.querySelector(".account-email");
+        const avatarElement = document.querySelector(".sidebar-footer .avatar");
+
+        if (nameElement) {
+            nameElement.textContent = result.user.fullName;
+        }
+
+        if (emailElement) {
+            emailElement.textContent = result.user.email;
+        }
+
+        if (avatarElement) {
+            avatarElement.textContent = result.user.fullName
+                .split(" ")
+                .map(part => part[0])
+                .join("")
+                .substring(0, 2)
+                .toUpperCase();
+        }
+
+        return true;
+
+    } catch (error) {
+        console.error("Authentication check failed:", error);
+        window.location.href = "index.html";
+        return false;
+    }
+}
+
+// Verify the session before displaying dashboard content
+document.body.style.display = "none";
+
+checkAuthentication().then(authenticated => {
+    if (authenticated) {
+        document.body.style.display = "";
+    }
+});
 
 // 1. Find the elements we need
 const navButtons = document.querySelectorAll(".nav-link");     // the 4 menu buttons
@@ -57,11 +106,21 @@ mobileMenu.addEventListener("change", function () {
   showPage(mobileMenu.value);
 });
 
-// 6. "Sign out" goes back to the sign in page
+// Sign out and destroy the MongoDB session
 signOutButtons.forEach(function (button) {
-  button.addEventListener("click", function () {
-    window.location.href = "index.html";
-  });
+    button.addEventListener("click", async function () {
+        try {
+            await fetch("/api/logout", {
+                method: "POST"
+            });
+
+            window.location.href = "index.html";
+
+        } catch (error) {
+            console.error("Sign out failed:", error);
+            alert("Unable to sign out. Please try again.");
+        }
+    });
 });
 
 // 7. Start on the Dashboard page
